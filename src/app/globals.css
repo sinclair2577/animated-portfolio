@@ -82,6 +82,15 @@
     body.cursor-custom select {
       cursor: none !important;
     }
+
+    /* 原生对话框位于自定义光标上方，使用系统光标。 */
+    body.cursor-custom dialog[open] {
+      cursor: auto !important;
+    }
+    body.cursor-custom dialog[open] button,
+    body.cursor-custom dialog[open] a {
+      cursor: pointer !important;
+    }
   }
 }
 
