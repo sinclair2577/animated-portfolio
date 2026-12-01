@@ -1,11 +1,13 @@
-
 import "@google/model-viewer";
+import { useTranslations } from "next-intl";
+import { assetPath } from "@/lib/paths";
 
 const Model = () => {
+  const t = useTranslations("Home");
   return (
     <model-viewer
-      alt="before-concert-musical-instruments"
-      src="/before_concert.glb"
+      alt={t("modelAlt")}
+      src={assetPath("/before_concert.glb")}
       ar
       shadow-intensity="1"
       camera-controls

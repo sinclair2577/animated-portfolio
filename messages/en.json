@@ -1,0 +1,330 @@
+{
+  "Home": {
+    "role": "Frontend Development · AI & Full-Stack Practice",
+    "greeting": "Hi, I'm Sinclair",
+    "description": "I’m Liu Yuhao, a software engineering master’s graduate with experience in AI-powered online English education for K12 learners, enterprise digitalization and engineering visualization. I’m currently focusing on AI applications and agent development, while exploring production-grade AI product delivery, application services and data storage optimization.",
+    "work": "View My Work",
+    "contact": "Contact Me",
+    "scroll": "Scroll Down",
+    "modelAlt": "3D model of musical instruments before a concert"
+  },
+  "About": {
+    "label": "About Me",
+    "biographyTitle": "BIOGRAPHY",
+    "biography": "I’m <name>Liu Yuhao (Sinclair)</name>, a software engineering master’s graduate from <school>East China Jiaotong University</school>. My main tools are React, TypeScript and Next.js, and I’m extending my frontend experience into AI applications and full-stack development.",
+    "experienceDescription": "I have worked on a K12 AI English-learning product at Shenzhen Xixing Intelligent Technology, enterprise digitalization platforms at Zhejiang Geely Holding Group, and engineering visualization projects associated with Shanghai Construction Group. These experiences have helped me develop skills in user interactions, system integration and software delivery. I’m currently developing a personal multi-model chat platform, exploring streaming interactions, tool calling, backend APIs and data storage to build my ability to develop complete applications.",
+    "motto": "I learn through real product problems, project delivery, code review and regular reflection.",
+    "signature": "Sinclair signature",
+    "educationLabel": "Education",
+    "educationTitle": "EDUCATION",
+    "university": "East China Jiaotong University",
+    "research": "Research",
+    "researchTitle": "Railway Fastener Defect Detection Using RFD-DETR: A Lightweight Real-Time Transformer-Based Approach",
+    "patent": "Invention patent research on a method, system, apparatus and medium for railway track fastener defect detection. Publication number CN120259287A.",
+    "awards": "First-class postgraduate academic scholarships for three years, Software Designer certification, CET-4 and CET-6.",
+    "stack": "Tech Stack",
+    "skills": "SKILLS",
+    "history": "Work History",
+    "experience": "EXPERIENCE",
+    "highlights": [
+      {
+        "value": "3",
+        "label": "Work & internship experiences"
+      },
+      {
+        "value": "4",
+        "label": "Selected projects"
+      },
+      {
+        "value": "1",
+        "label": "SCI paper"
+      }
+    ],
+    "educationItems": [
+      {
+        "degree": "Software Engineering · Master’s",
+        "date": "2023.09 - 2026.06"
+      },
+      {
+        "degree": "Software Engineering · Bachelor’s",
+        "date": "2019.09 - 2023.06"
+      }
+    ],
+    "skillGroups": [
+      {
+        "title": "Frontend Development",
+        "description": "React, TypeScript, Next.js, Vue and Tailwind CSS. Practical experience with reusable components, dynamic forms, state management and micro-frontend integration."
+      },
+      {
+        "title": "AI Applications & Streaming",
+        "description": "Project experience with Vercel AI SDK, SSE and WebSocket for progressive content, tool-call confirmation and audio playback. Continuing to study agents and RAG."
+      },
+      {
+        "title": "Backend & Data",
+        "description": "Exposure to Node.js / Express, Python / FastAPI, PostgreSQL, Prisma and Redis. Building API, persistence and session-management skills through personal projects."
+      },
+      {
+        "title": "Engineering & Delivery",
+        "description": "Practical experience with pnpm Monorepo, Webpack / Vite / Rollup, Docker and CI/CD across multi-project builds, application integration and delivery."
+      },
+      {
+        "title": "AI-Assisted Workflow",
+        "description": "Using Codex, Claude Code and Cursor with clear requirements, relevant context, Rules / Skills, code review and functional verification."
+      }
+    ],
+    "faqTitle": "Questions About Me",
+    "faqIntro": "My current thinking on career direction, project experience and development practices.",
+    "faqItems": [
+      {
+        "question": "Why did you choose frontend development?",
+        "answer": "I enjoy turning code into something visible that users can interact with, and the immediate feedback of frontend work gives me a strong sense of achievement. I see it as an enduring need undergoing structural change, with fewer positions and greater expectations for the value developers provide. I believe AI strengthens the importance of frontend development. When I chose this path, people around me felt it underused my abilities and were concerned about its prospects. They also felt AI was making the path harder and raising the entry requirements. I remained determined to become a frontend developer because I believed the field still offered substantial demand and career opportunities. Competition is intense, and I see a continuing need for highly skilled engineers. I began actively learning frontend technologies and seeking opportunities to put them into practice. I studied the responsibilities of frontend developers and learned widely used frameworks such as React and Vue. I sought real projects and internships, gained practical experience across multiple projects, and looked for opportunities to learn from senior frontend engineers. Even when I hear pessimistic views about the field, I remain committed to this path. I believe continued effort can help me grow professionally and create more opportunities for the future."
+      },
+      {
+        "question": "Have you developed a problem-solving approach?",
+        "answer": "I use a four-step approach built around decomposition, validation, reflection and transfer. First, I break complex problems into smaller parts. I clarify the goal and boundaries, turn vague requirements into actionable tasks, and write them down to check that I am heading in the right direction. Second, I look for evidence through data and experiments. I start with preliminary research, compare possible solutions and validate them. I rely on logical reasoning and make the process reproducible. Third, I reflect on completed work and record what I have learned. I review what could be improved, where I got stuck and how the experience can become a reusable method. Early on, even short notes help build the habit of reflection. Fourth, I transfer these methods to new situations. The rigor, problem diagnosis and independent learning developed through research can apply across other fields. The underlying process is to identify the problem, analyze its causes and validate a solution. Accumulating experience and exposure to different situations helps me stay composed and keep making progress on complex problems."
+      },
+      {
+        "question": "What did you gain from your master’s studies?",
+        "answer": "Academically, I strengthened my computer science foundations in areas such as data structures and algorithms, and explored visualization, interaction design and 3D modeling. These experiences deepened my understanding of software development and reinforced my decision to pursue frontend development. In research, I participated in a nationally funded project and completed an SCI-indexed paper and invention patent work under my supervisor’s guidance. This helped me develop a rigorous research mindset and the ability to break down problems. Through research, academic writing and practical projects, I developed my own problem-solving approach and learned to tackle complex challenges independently. I can bring these skills and this mindset into my frontend development work."
+      }
+    ]
+  },
+  "Contact": {
+    "label": "Get in Touch",
+    "title": "Say Hello",
+    "salutation": "Dear Sinclair,",
+    "emailLabel": "My mail address is:",
+    "regards": "Regards",
+    "send": "Send Message",
+    "sent": "Your message has been sent successfully!",
+    "error": "Something went wrong!",
+    "messagePlaceholder": "Type your message here...",
+    "messageLabel": "Your message",
+    "emailPlaceholder": "your.email@example.com"
+  },
+  "Portfolio": {
+    "selected": "Selected Projects",
+    "my": "My",
+    "works": "Works",
+    "hint": "Scroll down to explore AI applications, enterprise projects and personal tools",
+    "details": "View on GitHub",
+    "interested": "Interested?",
+    "collaborate": "Let's work",
+    "together": "together",
+    "circle": "Frontend · AI Applications · Full-Stack Practice",
+    "hire": "Get in Touch",
+    "project": "Project",
+    "expand": "Explore project"
+  },
+  "Project": {
+    "loading": "Loading...",
+    "project": "Project",
+    "back": "Back to Projects",
+    "demo": "Live Demo",
+    "source": "Source Code",
+    "overview": "Project Overview",
+    "stack": "Tech Stack",
+    "features": "Key Features",
+    "results": "Challenges & Outcomes",
+    "challenges": "Challenges",
+    "outcomes": "Outcomes",
+    "gallery": "Gallery",
+    "all": "All Projects",
+    "next": "Next Project",
+    "screenshot": "{title} screenshot {number}",
+    "thumbnail": "Thumbnail {number}",
+    "notFound": "Project Not Found",
+    "carousel": "Image carousel",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "role": "My role",
+    "closeDetails": "Close project details"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "blog": "Blog",
+    "switchLanguage": "Switch to Chinese",
+    "menu": "Toggle menu",
+    "theme": "Toggle color theme",
+    "music": "Toggle music player"
+  },
+  "Music": {
+    "previous": "Previous track",
+    "next": "Next track",
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "seek": "Playback progress"
+  },
+  "Blog": {
+    "label": "Blog Post",
+    "cover": "Blog post cover image",
+    "author": "Author",
+    "loading": "Loading article…",
+    "error": "Unable to load this article. Please try again.",
+    "retry": "Try again"
+  },
+  "Metadata": {
+    "title": "Sinclair | Frontend & AI Application Development",
+    "description": "Liu Yuhao’s portfolio featuring K12 AI English education, enterprise digitalization, engineering visualization and personal projects such as a multi-model chat platform. Documenting my development from frontend engineering into AI applications and full-stack development."
+  },
+  "Data": {
+    "experiences": [
+      {
+        "title": "Frontend Developer · NeoStar AI English Learning",
+        "company": "Shenzhen Xixing Intelligent Technology",
+        "desc": "Worked on Android WebView H5 and the school administration web app. Implemented progressive writing feedback with SSE, incremental conversation messages with WebSocket, and queued audio playback with MediaSource."
+      },
+      {
+        "title": "Frontend Developer · Internship",
+        "company": "Zhejiang Geely Holding Group · Supply Chain Digitalization Department",
+        "desc": "Contributed to MES, EAM and OTP platforms. Integrated micro-app and cross-application communication, built EditableDrawer and business hooks, and worked with pnpm Monorepo, Docker and CI/CD delivery."
+      },
+      {
+        "title": "Software Development Assistant · Internship",
+        "company": "Shanghai Construction Group · State Key Laboratory of Safety and Resilience in Mountain Civil Engineering",
+        "desc": "Worked on frontend development and deployment for a multi-source warning platform. Integrated an external 3D system with iframe and postMessage, migrated styles, developed charts and improved the build workflow."
+      }
+    ],
+    "projects": {
+      "fusion-flow": {
+        "title": "FusionFlow Multi-Model Chat Platform",
+        "subtitle": "Multi-model AI chat and document collaboration",
+        "desc": "A personal full-stack project built with Next.js and Vercel AI SDK. It explores multi-model chat, streaming content and document collaboration, with PostgreSQL for persistence and Redis for streaming-session context.",
+        "features": [
+          "Model selection and dynamic routing",
+          "Streaming conversations and interrupted-stream recovery",
+          "User confirmation before document creation or updates",
+          "Message following based on container changes and user scroll state",
+          "API routes, authentication and persistent application data"
+        ],
+        "highlights": [
+          {
+            "label": "My role",
+            "value": "Full-stack practice"
+          },
+          {
+            "label": "Interaction",
+            "value": "Streaming chat"
+          },
+          {
+            "label": "Collaboration",
+            "value": "Document tools"
+          }
+        ],
+        "challenges": "Handling session context and reconnection after an interrupted stream, synchronizing tool confirmation with message state, and following new messages while respecting users reading earlier content.",
+        "outcomes": "Implemented multi-model conversations, document collaboration and tool confirmation, with continued iteration on stream recovery, error handling and scrolling.",
+        "role": "Personal full-stack practice",
+        "summary": "A project built on the Vercel AI Chatbot open-source template, exploring multi-model chat, streaming responses and document collaboration.",
+        "previewFeatures": [
+          "Stream recovery and message-following interactions",
+          "Tool confirmation, authentication and data persistence"
+        ]
+      },
+      "neostar": {
+        "title": "NeoStar AI English Learning",
+        "subtitle": "Frontend development for a K12 education product",
+        "desc": "An English-learning product for Android tablets with AI speaking and writing practice. I worked on the embedded WebView H5 app and school administration web app, turning backend model responses into interactive learning feedback.",
+        "features": [
+          "Progressive display of original text, corrections and writing scores",
+          "Receiving and parsing writing feedback over SSE",
+          "Incremental conversation text and translations over WebSocket",
+          "Queued audio chunks appended serially through MediaSource",
+          "Connecting recorded speech, transcription, AI responses and conversation turns"
+        ],
+        "highlights": [
+          {
+            "label": "My role",
+            "value": "Frontend development"
+          },
+          {
+            "label": "Platform",
+            "value": "Android H5"
+          },
+          {
+            "label": "Learning tasks",
+            "value": "Speaking & writing"
+          }
+        ],
+        "challenges": "Writing assessments arrive in stages, while conversation text, translations and audio arrive asynchronously. The interface needs to coordinate message state, display stages and playback order.",
+        "outcomes": "Delivered frontend features for AI writing assessment and spoken conversations, including progressive feedback and coordinated text and audio playback.",
+        "role": "Frontend feature development",
+        "summary": "A K12 English-learning app for Android tablets. I developed embedded H5 features and school administration screens, turning model responses into speaking and writing feedback.",
+        "previewFeatures": [
+          "Progressive display of writing corrections and scores",
+          "Coordinated conversation text, translations and audio chunks"
+        ]
+      },
+      "platform-large-screen": {
+        "title": "Multi-source Warning Platform",
+        "subtitle": "Engineering monitoring and 3D system integration",
+        "desc": "A visualization platform bringing together engineering monitoring data, charts and warning information. I developed frontend modules, integrated an external 3D system and contributed to build and deployment work.",
+        "features": [
+          "Engineering monitoring data and charts",
+          "Third-party 3D system embedded through iframe",
+          "Cross-system interaction through postMessage",
+          "Style migration and dependency compatibility work",
+          "Docker packaging and deployment practice"
+        ],
+        "highlights": [
+          {
+            "label": "Domain",
+            "value": "Engineering monitoring"
+          },
+          {
+            "label": "My role",
+            "value": "Frontend & integration"
+          },
+          {
+            "label": "Delivery",
+            "value": "Container deployment"
+          }
+        ],
+        "challenges": "Integrating 3D visualization within the constraints of an existing application and an external system, including cross-origin messaging, dependencies and deployment.",
+        "outcomes": "Delivered visualization modules and external 3D integration for a project milestone, gaining practical engineering and deployment experience.",
+        "role": "Frontend development and system integration",
+        "summary": "An engineering safety monitoring platform. I developed data visualizations, integrated an external 3D system and contributed to build and deployment work.",
+        "previewFeatures": [
+          "Charts, monitoring data and warning information in one view",
+          "3D system integration through iframe and postMessage"
+        ]
+      },
+      "sinc-cli": {
+        "title": "sinc-cli",
+        "subtitle": "A personal multi-framework project initializer",
+        "desc": "A scaffolding tool organized around my development workflow for starting Vite, Next.js and Vue projects and reducing repetitive setup work.",
+        "features": [
+          "Interactive project configuration",
+          "Templates for multiple frontend frameworks",
+          "Template generation and dependency installation"
+        ],
+        "highlights": [
+          {
+            "label": "Tool type",
+            "value": "CLI"
+          },
+          {
+            "label": "Use case",
+            "value": "Project setup"
+          },
+          {
+            "label": "Focus",
+            "value": "Engineering workflow"
+          }
+        ],
+        "challenges": "Organizing templates around different framework structures and dependencies while keeping the initialization process understandable and maintainable.",
+        "outcomes": "Consolidated my project setup workflow and gained experience with CLI interaction, template organization and dependency installation.",
+        "role": "Personal developer tool",
+        "summary": "A multi-framework scaffolding tool for my development workflow, using interactive configuration to reduce repetitive project setup.",
+        "previewFeatures": [
+          "Organized templates for Vite, Next.js and Vue projects",
+          "Connected configuration, template generation and dependency installation"
+        ]
+      }
+    }
+  }
+}

@@ -89,13 +89,11 @@ const CustomCursor = () => {
     };
   }, []);
 
-  if (typeof window === "undefined") return null;
-
   return (
     <>
       <motion.div
         ref={cursorRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden md:block"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
@@ -116,7 +114,7 @@ const CustomCursor = () => {
       </motion.div>
 
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden md:block"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,

@@ -1,22 +1,26 @@
 "use client";
 
 import Navbar from "./navbar";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { ScrollProgress } from "./animations";
 
 const TransitionProvider = ({ children }) => {
+  const t = useTranslations("Navigation");
   const pathName = usePathname();
 
   const pageNames = {
-    "/": "Home",
-    "/about": "About",
-    "/portfolio": "Portfolio",
-    "/contact": "Contact",
-    "/blog": "Blog",
+    "/": "home",
+    "/about": "about",
+    "/portfolio": "portfolio",
+    "/contact": "contact",
+    "/blog": "blog",
   };
 
-  const displayName = pageNames[pathName] || pathName.substring(1);
+  const displayName = t(
+    pageNames[pathName.replace(/\/$/, "") || "/"] || "portfolio",
+  );
 
   return (
     <AnimatePresence mode="wait">
@@ -39,7 +43,7 @@ const TransitionProvider = ({ children }) => {
           {/* 固定背景渐变 */}
           <motion.div
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="fixed inset-0 bg-gradient-to-b from-blue-50 to-indigo-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 transition-colors duration-500"
+            className="fixed inset-0 bg-gradient-to-b from-blue-50 to-indigo-50 transition-colors duration-500 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950"
           />
 
           {/* 页面过渡遮罩 - 上方 */}
@@ -54,13 +58,13 @@ const TransitionProvider = ({ children }) => {
 
           {/* 页面名称文字 */}
           <motion.div
-            className="fixed bottom-0 left-0 right-0 top-0 z-50 m-auto h-fit w-fit cursor-default"
+            className="pointer-events-none fixed bottom-0 left-0 right-0 top-0 z-50 m-auto h-fit w-fit cursor-default"
             initial={{ opacity: 1, scale: 0.8 }}
             animate={{ opacity: 0, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <span className="text-6xl sm:text-7xl md:text-8xl font-bold text-white tracking-wider">
+            <span className="text-6xl font-bold tracking-wider text-white sm:text-7xl md:text-8xl">
               {displayName}
             </span>
           </motion.div>

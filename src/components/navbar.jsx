@@ -1,24 +1,26 @@
 "use client";
-import Link from "next/link";
-import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Link, usePathname } from "@/i18n/navigation";
+import { Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
-import {
-  RiGithubFill,
-  RiWechatFill,
-  RiQqFill,
-  RiFacebookBoxFill,
-  RiTwitterFill,
-} from "react-icons/ri";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button"
-import { Moon, Sun, Music } from "lucide-react"
-import { usePathname } from 'next/navigation'
-import { links } from '@/router/index'
-import MusicPlayer from "./musicPlayer";
+import { useState } from "react";
+import {
+  RiFacebookBoxFill,
+  RiGithubFill,
+  RiQqFill,
+  RiTwitterFill,
+  RiWechatFill,
+} from "react-icons/ri";
+import LanguageSwitcher from "./language-switcher";
+
+import { links } from "@/router/index";
 
 const Navbar = () => {
+  const t = useTranslations("Navigation");
   const [open, setOpen] = useState(false);
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme();
   const pathName = usePathname();
 
   // 控制音乐播放器展开与折叠内容
@@ -79,106 +81,39 @@ const Navbar = () => {
 
   // 处理主题变化
   const handleThemeChange = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light')
-  }
+    setTheme(resolvedTheme === "light" ? "dark" : "light");
+  };
 
   const handleClickNavLink = () => {
-    setIsHovered(false)
-  }
+    setIsHovered(false);
+  };
 
   return (
-    <div className="w-full h-full flex items-center justify-between px-4 sm:px-8 md:px-12 lg:px-20 xl:px-24 text-xl ">
-      {/* Links */}
-      <div className="hidden md:flex gap-4 w-1/3">
-        {links.map((link) => (
-          <Link href={link.url} className={`rounded p-1 ${pathName == link.url && 'bg-black text-white dark:bg-white dark:text-black'}`} key={link.title} onClick={handleClickNavLink}> {link.title}</ Link>
-        ))}
-      </div>
-      {/* LOGO */}
-      <div className="md:hidden lg:flex w-1/4 justify-center">
-        <Link
-          href="/"
-          className="bg-black dark:bg-white text-xs sm:text-sm font-semibold rounded-md p-1 flex justify-center items-center gap-1"
-        >
-          <span className="text-white dark:text-black hidden sm:inline">Sinclair</span>
-          <span className="w-8 sm:w-12 h-6 sm:h-8 rounded bg-white text-black dark:bg-black dark:text-white flex justify-center items-center text-xs">
-            .site
-          </span>
-        </Link>
-      </div>
-
-      {/* Social */}
-      <div className="hidden md:flex md:justify-end items-center gap-2 md:gap-3 lg:gap-4 w-1/3">
-        <Link href="https://github.com/sinclair2577">
-          <RiGithubFill className="size-6 md:size-8 lg:size-10 xl:size-12" />
-        </Link>
-        <Link href="/">
-          <RiWechatFill className="size-6 md:size-8 lg:size-10 xl:size-12" />
-        </Link>
-        <Link href="/">
-          <RiQqFill className="size-6 md:size-8 lg:size-10 xl:size-12" />
-        </Link>
-        <Link href="/">
-          <RiFacebookBoxFill className="size-6 md:size-8 lg:size-10 xl:size-12" />
-        </Link>
-        <Link href="https://x.com/liyho197936">
-          <RiTwitterFill className="size-6 md:size-8 lg:size-10 xl:size-12" />
-        </Link>
-
-      </div>
-      <div className="flex relative">
-        {/* Extra Content */}
-        <div className="flex relative gap-2 mx-5">
-          <div className="">
-            <Button
-              className="w-8 h-8 p-1 items-center rounded-2xl flex relative focus:outline-none"
-            >
-              <motion.div
-                transition={{
-                  type: "spring",
-                  visualDuration: 0.2,
-                  bounce: 0.2,
-                }}
-                onClick={() => setIsHovered(!isHovered)}
-              >
-                <Music className="w-7 h-7 p-1 items-center scale-100 rotate-0 transition-all" />
-              </motion.div>
-            </Button>
-            <MusicPlayer isHovered={isHovered} />
-          </div>
-          <Button className={` w-16 h-8 p-1 items-center rounded-2xl  flex relative focus:outline-none ${theme == 'light' ? 'justify-start' : 'justify-end'}`} onClick={handleThemeChange}>
-            <motion.div layout className="w-7 h-7  rounded-full flex items-center justify-center " transition={{
-              type: "spring",
-              visualDuration: 0.2,
-              bounce: 0.2,
-            }}>
-              {theme == 'light' ? <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all  dark:scale-0 dark:-rotate-90" /> : <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />}
-            </motion.div>
-          </Button>
-        </div>
-
-
+    <div className="grid h-full w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-4 text-xl sm:px-8 md:px-12 lg:px-20 xl:px-24">
+      <div className="relative z-50 flex min-w-0 items-center justify-start">
         {/* Responsive Menu */}
-        <div className="md:hidden flex w-25 gap-5 relative">
+        <div className="relative flex lg:hidden">
           {/* Menu Button */}
           <button
-            className="w-10 h-8 flex flex-col justify-between z-50 relative"
+            className="relative z-50 flex h-8 w-10 flex-col justify-between"
             onClick={() => setOpen((prev) => !prev)}
+            aria-label={t("menu")}
+            aria-expanded={open}
           >
             <motion.div
               variants={topVariants}
               animate={open ? "opened" : "closed"}
-              className="w-10 h-1 rounded bg-black dark:bg-white origin-right"
+              className="h-1 w-10 origin-right rounded bg-black dark:bg-white"
             ></motion.div>
             <motion.div
               variants={centerVariants}
               animate={open ? "opened" : "closed"}
-              className="w-10 h-1 rounded bg-black dark:bg-white"
+              className="h-1 w-10 rounded bg-black dark:bg-white"
             ></motion.div>
             <motion.div
               variants={bottomVariants}
               animate={open ? "opened" : "closed"}
-              className="w-10 h-1 rounded bg-black dark:bg-white origin-right"
+              className="h-1 w-10 origin-right rounded bg-black dark:bg-white"
             ></motion.div>
           </button>
           {/* Menu list */}
@@ -187,18 +122,115 @@ const Navbar = () => {
               variants={listVariants}
               initial="closed"
               animate="opened"
-              className="absolute top-0 left-0 w-full h-screen bg-black text-white flex flex-col items-center justify-center gap-8 text-3xl z-40"
+              className="fixed inset-0 z-40 flex h-[100dvh] w-screen flex-col items-center justify-center gap-8 bg-black text-3xl text-white"
             >
               {links.map((link) => (
-                <motion.div variants={listItemVariants} key={link.title} className="cursor-pointer">
-                  <Link href={link.url}>{link.title}</Link>
+                <motion.div
+                  variants={listItemVariants}
+                  key={t(link.key)}
+                  className="cursor-pointer"
+                >
+                  <Link href={link.url} onClick={() => setOpen(false)}>
+                    {t(link.key)}
+                  </Link>
                 </motion.div>
               ))}
             </motion.div>
           )}
         </div>
+        {/* Links */}
+        <div className="hidden items-center gap-2 whitespace-nowrap text-sm lg:flex xl:gap-4 xl:text-base">
+          {links.map((link) => (
+            <Link
+              href={link.url}
+              className={`rounded p-1 ${pathName == link.url && "bg-black text-white dark:bg-white dark:text-black"}`}
+              key={t(link.key)}
+              onClick={handleClickNavLink}
+            >
+              {" "}
+              {t(link.key)}
+            </Link>
+          ))}
+        </div>
+      </div>
+      {/* LOGO */}
+      <div className="shrink-0 justify-self-center">
+        <Link
+          href="/"
+          className="flex items-center justify-center gap-1 rounded-md bg-black p-1 text-xs font-semibold dark:bg-white sm:text-sm"
+        >
+          <span className="hidden text-white dark:text-black sm:inline">
+            Sinclair
+          </span>
+          <span className="flex h-6 w-8 items-center justify-center rounded bg-white text-xs text-black dark:bg-black dark:text-white sm:h-8 sm:w-12">
+            .site
+          </span>
+        </Link>
       </div>
 
+      <div className="relative z-50 flex min-w-0 items-center justify-end gap-1 sm:gap-2 xl:gap-4">
+        {/* Social */}
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <Link href="https://github.com/sinclair2577">
+            <RiGithubFill className="size-8" />
+          </Link>
+          <Link href="/">
+            <RiWechatFill className="size-8" />
+          </Link>
+          <Link href="/">
+            <RiQqFill className="size-8" />
+          </Link>
+          <Link href="/">
+            <RiFacebookBoxFill className="size-8" />
+          </Link>
+          <Link href="https://x.com/liyho197936">
+            <RiTwitterFill className="size-8" />
+          </Link>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
+          {/* Extra Content */}
+          <div className="relative flex items-center gap-1 sm:gap-2">
+            {/* <div className="relative">
+              <Button
+                className="relative flex h-8 w-8 items-center rounded-2xl p-1 focus:outline-none"
+                aria-label={t("music")}
+                aria-expanded={isHovered}
+                onClick={() => setIsHovered(!isHovered)}
+              >
+                <motion.div
+                  transition={{
+                    type: "spring",
+                    visualDuration: 0.2,
+                    bounce: 0.2,
+                  }}
+                >
+                  <Music className="h-7 w-7 rotate-0 scale-100 items-center p-1 transition-all" />
+                </motion.div>
+              </Button>
+              <MusicPlayer isHovered={isHovered} />
+            </div> */}
+            <Button
+              className="relative flex h-8 w-8 items-center justify-center rounded-2xl p-1 focus:outline-none sm:w-16 sm:justify-start dark:sm:justify-end"
+              onClick={handleThemeChange}
+              aria-label={t("theme")}
+            >
+              <motion.div
+                layout
+                className="flex h-6 w-6 items-center justify-center rounded-full sm:h-7 sm:w-7"
+                transition={{
+                  type: "spring",
+                  visualDuration: 0.2,
+                  bounce: 0.2,
+                }}
+              >
+                <Sun className="h-[1.2rem] w-[1.2rem] dark:hidden" />
+                <Moon className="hidden h-[1.2rem] w-[1.2rem] dark:block" />
+              </motion.div>
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
