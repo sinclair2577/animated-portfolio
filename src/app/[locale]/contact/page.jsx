@@ -1,4 +1,5 @@
 "use client";
+import { contactEmail, githubProfile } from "@/data/contact";
 import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
@@ -88,10 +89,10 @@ const ContactPage = () => {
             className="flex flex-col gap-3 text-sm text-gray-500 dark:text-gray-400"
           >
             <div className="flex items-center gap-2">
-              <span>sinclair335648@gmail.com</span>
+              <span>{contactEmail}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span>github.com/sinclair2577</span>
+              <span>{githubProfile.replace("https://", "")}</span>
             </div>
           </motion.div>
         </div>
