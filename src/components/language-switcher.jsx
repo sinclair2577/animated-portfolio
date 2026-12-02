@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { rememberLocale } from "@/i18n/preference";
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ className } = {}) {
   const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("Navigation");
@@ -39,7 +39,10 @@ export default function LanguageSwitcher() {
       onClick={preserveLocation}
       hrefLang={nextLocale === "zh" ? "zh-CN" : "en"}
       aria-label={t("switchLanguage")}
-      className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-full border border-black/20 px-2 text-sm font-medium dark:border-white/30"
+      className={
+        className ??
+        "inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-full border border-black/20 px-2 text-sm font-medium dark:border-white/30"
+      }
     >
       {nextLocale === "zh" ? "中文" : "EN"}
     </Link>
