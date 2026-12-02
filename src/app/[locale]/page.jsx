@@ -1,6 +1,7 @@
 "use client";
 import { Marquee, TextReveal } from "@/components/animations";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { ArrowUpRight, Box } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -19,14 +20,14 @@ const Homepage = () => {
       className="min-h-[calc(100vh-6rem)]"
     >
       {/* Hero Section */}
-      <div className="flex h-[calc(100vh-6rem)] flex-col px-4 sm:px-8 md:px-12 lg:flex-row lg:px-20 xl:px-48">
+      <div className="flex min-h-[calc(100svh-6rem)] flex-col px-4 sm:px-8 md:px-12 lg:h-[calc(100vh-6rem)] lg:flex-row lg:px-20 xl:px-48">
         {/* Model Container */}
-        <div className="relative h-1/2 lg:h-full lg:w-1/2">
+        <div className="relative h-[clamp(12rem,35svh,30rem)] shrink-0 lg:h-full lg:w-1/2">
           <Model />
         </div>
 
         {/* Text Container */}
-        <div className="flex h-1/2 flex-col items-center justify-center gap-6 sm:gap-8 lg:h-full lg:w-1/2">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 pb-8 sm:gap-6 lg:h-full lg:w-1/2 lg:flex-none lg:pb-0">
           {/* Greeting */}
           <motion.span
             initial={{ opacity: 0, y: -10 }}
@@ -61,26 +62,36 @@ const Homepage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.5, duration: 0.6 }}
-            className="flex gap-4"
+            className="flex flex-col items-center gap-3"
           >
-            <button
-              className="group relative overflow-hidden rounded-full bg-black px-6 py-3 font-medium text-white transition-transform duration-300 hover:scale-105 dark:bg-white dark:text-black sm:px-8 sm:py-4"
-              onClick={() => router.push("/portfolio")}
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+              <button
+                className="group relative overflow-hidden rounded-full bg-black px-6 py-3 font-medium text-white transition-transform duration-300 hover:scale-105 dark:bg-white dark:text-black sm:px-8 sm:py-4"
+                onClick={() => router.push("/portfolio")}
+              >
+                <span className="relative z-10">{t("work")}</span>
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600"
+                  initial={{ x: "-100%" }}
+                  whileHover={{ x: 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </button>
+              <button
+                className="rounded-full border-2 border-black px-6 py-3 font-medium transition-all duration-300 hover:bg-black hover:text-white dark:border-white dark:hover:bg-white dark:hover:text-black sm:px-8 sm:py-4"
+                onClick={() => router.push("/contact")}
+              >
+                {t("contact")}
+              </button>
+            </div>
+            <Link
+              href="/studio"
+              className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-indigo-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-indigo-300"
             >
-              <span className="relative z-10">{t("work")}</span>
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600"
-                initial={{ x: "-100%" }}
-                whileHover={{ x: 0 }}
-                transition={{ duration: 0.3 }}
-              />
-            </button>
-            <button
-              className="rounded-full border-2 border-black px-6 py-3 font-medium transition-all duration-300 hover:bg-black hover:text-white dark:border-white dark:hover:bg-white dark:hover:text-black sm:px-8 sm:py-4"
-              onClick={() => router.push("/contact")}
-            >
-              {t("contact")}
-            </button>
+              <Box className="size-4" aria-hidden="true" />
+              {t("studio")}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
           </motion.div>
 
           {/* Scroll indicator */}
