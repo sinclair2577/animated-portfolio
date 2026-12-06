@@ -32,6 +32,7 @@
     "contactEyebrow": "CONTACT",
     "switchToNight": "Switch to night",
     "switchToDay": "Switch to day",
+    "switchLanguage": "Switch to Chinese",
     "close": "Back to the room",
     "previous": "Previous section, {section}",
     "next": "Next section, {section}",
@@ -39,6 +40,7 @@
     "fullAbout": "Read my full bio",
     "technologies": "Technologies",
     "currentFocus": "What I’m exploring",
+    "credentials": "Awards and certifications",
     "focusAgents": "AI applications and agents",
     "focusDelivery": "Streaming interactions and full-stack delivery",
     "projectsIntro": "Four projects spanning AI chat, learning products, visualization, and developer tools.",
@@ -52,7 +54,7 @@
     "copyFailed": "Copy failed. You can select the email address directly.",
     "githubLink": "Open my GitHub profile",
     "writeEmail": "Write an email",
-    "contactForm": "Open contact form",
+    "contactForm": "Send a message",
     "loading": "Loading the 3D room…",
     "fallback": "3D is unavailable. You can explore the studio through the menu.",
     "previewAlt": "Isometric developer studio with a glowing monitor, desk lamp, bookshelf, and wall mailbox"
@@ -126,15 +128,15 @@
     "faqItems": [
       {
         "question": "Why did you choose frontend development?",
-        "answer": "I enjoy turning code into something visible that users can interact with, and the immediate feedback of frontend work gives me a strong sense of achievement. I see it as an enduring need undergoing structural change, with fewer positions and greater expectations for the value developers provide. I believe AI strengthens the importance of frontend development. When I chose this path, people around me felt it underused my abilities and were concerned about its prospects. They also felt AI was making the path harder and raising the entry requirements. I remained determined to become a frontend developer because I believed the field still offered substantial demand and career opportunities. Competition is intense, and I see a continuing need for highly skilled engineers. I began actively learning frontend technologies and seeking opportunities to put them into practice. I studied the responsibilities of frontend developers and learned widely used frameworks such as React and Vue. I sought real projects and internships, gained practical experience across multiple projects, and looked for opportunities to learn from senior frontend engineers. Even when I hear pessimistic views about the field, I remain committed to this path. I believe continued effort can help me grow professionally and create more opportunities for the future."
+        "answer": "<p>I enjoy turning code into something visible that users can interact with, and the immediate feedback of frontend work gives me a strong sense of achievement. I see it as an enduring need undergoing structural change, with fewer positions and greater expectations for the value developers provide. I believe AI strengthens the importance of frontend development.</p><p>When I chose this path, people around me felt it underused my abilities and were concerned about its prospects. They also felt AI was making the path harder and raising the entry requirements. I remained determined to become a frontend developer because I believed the field still offered substantial demand and career opportunities.</p><p>Competition is intense, and I see a continuing need for highly skilled engineers. I began actively learning frontend technologies and seeking opportunities to put them into practice. I studied the responsibilities of frontend developers and learned widely used frameworks such as React and Vue. I sought real projects and internships, gained practical experience across multiple projects, and looked for opportunities to learn from senior frontend engineers.</p><p>Even when I hear pessimistic views about the field, I remain committed to this path. I believe continued effort can help me grow professionally and create more opportunities for the future.</p>"
       },
       {
         "question": "Have you developed a problem-solving approach?",
-        "answer": "I use a four-step approach built around decomposition, validation, reflection and transfer. First, I break complex problems into smaller parts. I clarify the goal and boundaries, turn vague requirements into actionable tasks, and write them down to check that I am heading in the right direction. Second, I look for evidence through data and experiments. I start with preliminary research, compare possible solutions and validate them. I rely on logical reasoning and make the process reproducible. Third, I reflect on completed work and record what I have learned. I review what could be improved, where I got stuck and how the experience can become a reusable method. Early on, even short notes help build the habit of reflection. Fourth, I transfer these methods to new situations. The rigor, problem diagnosis and independent learning developed through research can apply across other fields. The underlying process is to identify the problem, analyze its causes and validate a solution. Accumulating experience and exposure to different situations helps me stay composed and keep making progress on complex problems."
+        "answer": "<p>I use a four-step approach built around decomposition, validation, reflection and transfer.</p><p>First, I break complex problems into smaller parts. I clarify the goal and boundaries, turn vague requirements into actionable tasks, and write them down to check that I am heading in the right direction.</p><p>Second, I look for evidence through data and experiments. I start with preliminary research, compare possible solutions and validate them. I rely on logical reasoning and make the process reproducible.</p><p>Third, I reflect on completed work and record what I have learned. I review what could be improved, where I got stuck and how the experience can become a reusable method. Early on, even short notes help build the habit of reflection.</p><p>Fourth, I transfer these methods to new situations. The rigor, problem diagnosis and independent learning developed through research can apply across other fields. The underlying process is to identify the problem, analyze its causes and validate a solution. Accumulating experience and exposure to different situations helps me stay composed and keep making progress on complex problems.</p>"
       },
       {
         "question": "What did you gain from your master’s studies?",
-        "answer": "Academically, I strengthened my computer science foundations in areas such as data structures and algorithms, and explored visualization, interaction design and 3D modeling. These experiences deepened my understanding of software development and reinforced my decision to pursue frontend development. In research, I participated in a nationally funded project and completed an SCI-indexed paper and invention patent work under my supervisor’s guidance. This helped me develop a rigorous research mindset and the ability to break down problems. Through research, academic writing and practical projects, I developed my own problem-solving approach and learned to tackle complex challenges independently. I can bring these skills and this mindset into my frontend development work."
+        "answer": "<p>Academically, I strengthened my computer science foundations in areas such as data structures and algorithms, and explored visualization, interaction design and 3D modeling. These experiences deepened my understanding of software development and reinforced my decision to pursue frontend development.</p><p>In research, I participated in a nationally funded project and completed an SCI-indexed paper and invention patent work under my supervisor’s guidance. This helped me develop a rigorous research mindset and the ability to break down problems.</p><p>Through research, academic writing and practical projects, I developed my own problem-solving approach and learned to tackle complex challenges independently. I can bring these skills and this mindset into my frontend development work.</p>"
       }
     ]
   },
@@ -145,6 +147,8 @@
     "emailLabel": "My mail address is:",
     "regards": "Regards",
     "send": "Send Message",
+    "sending": "Sending…",
+    "unavailable": "The form is unavailable right now. You can email me directly.",
     "sent": "Your message has been sent successfully!",
     "error": "Something went wrong!",
     "messagePlaceholder": "Type your message here...",

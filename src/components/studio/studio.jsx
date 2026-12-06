@@ -1,12 +1,8 @@
 "use client";
 
-import LanguageSwitcher from "@/components/language-switcher";
-import { useRouteTransitionComplete } from "@/components/transitionProvider";
-import { Link } from "@/i18n/navigation";
 import { assetPath } from "@/lib/paths";
 import { useMediaQuery } from "@/lib/use-media-query";
 import {
-  ArrowLeft,
   Mail,
   Monitor,
   Moon,
@@ -15,7 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import {
   useCallback,
@@ -93,10 +89,10 @@ function ThemeSwitch({ night, onToggle, highlight }) {
   );
 }
 
-export default function Studio({ projects }) {
+export default function Studio({ projects, experiences, onLanguageChange }) {
   const t = useTranslations("Studio");
   const home = useTranslations("Home");
-  const maskComplete = useRouteTransitionComplete();
+  const nextLocale = useLocale() === "zh" ? "en" : "zh";
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const night = mounted && resolvedTheme === "dark";
@@ -175,13 +171,13 @@ export default function Studio({ projects }) {
   );
 
   useEffect(() => {
-    if (!requested || (mobile && panel)) return;
+    if (!requested) return;
     function dismiss(event) {
       if (event.key === "Escape" && !event.defaultPrevented) closePanel();
     }
     window.addEventListener("keydown", dismiss);
     return () => window.removeEventListener("keydown", dismiss);
-  }, [requested, closePanel, mobile, panel]);
+  }, [requested, closePanel]);
 
   const chooseObject = useCallback(
     (object) => {
@@ -232,7 +228,7 @@ export default function Studio({ projects }) {
         aria-hidden="true"
       />
 
-      {(!sceneReady || !maskComplete) && (
+      {!sceneReady && (
         <div
           className={styles.preview}
           role="img"
@@ -255,7 +251,7 @@ export default function Studio({ projects }) {
           labels={labels}
           night={night}
           reducedMotion={reducedMotion}
-          enter={maskComplete && sceneReady}
+          enter={sceneReady}
           onStatus={setStatus}
           onEntrance={setEntrance}
           onHover={setPointerObject}
@@ -267,9 +263,6 @@ export default function Studio({ projects }) {
         <div className={styles.identity}>
           <h1>Sinclair</h1>
           <p>{home("role")}</p>
-          <Link href="/" className={styles.back}>
-            <ArrowLeft size={15} aria-hidden="true" /> {t("home")}
-          </Link>
         </div>
         <div className={styles.headerControls}>
           <nav className={styles.controls} aria-label={t("sections")}>
@@ -292,7 +285,16 @@ export default function Studio({ projects }) {
             ))}
           </nav>
           <div className={styles.utilities}>
-            <LanguageSwitcher className={styles.language} />
+            <button
+              type="button"
+              className={styles.language}
+              aria-label={t("switchLanguage")}
+              onClick={() => onLanguageChange(nextLocale)}
+            >
+              <span lang={nextLocale === "zh" ? "zh-CN" : "en"}>
+                {nextLocale === "zh" ? "中文" : "EN"}
+              </span>
+            </button>
             <ThemeSwitch
               night={night}
               onToggle={toggleNight}
@@ -331,6 +333,7 @@ export default function Studio({ projects }) {
           key={mobile ? "sheet" : "sidebar"}
           section={panel}
           projects={projects}
+          experiences={experiences}
           mobile={mobile}
           reducedMotion={reducedMotion}
           visible={panelVisible}

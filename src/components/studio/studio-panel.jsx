@@ -1,6 +1,5 @@
-import LanguageSwitcher from "@/components/language-switcher";
+import ProjectGallery from "@/components/project-gallery";
 import { contactEmail, githubProfile } from "@/data/contact";
-import { Link } from "@/i18n/navigation";
 import { assetPath } from "@/lib/paths";
 import {
   ArrowLeft,
@@ -11,26 +10,16 @@ import {
   Copy,
   Github,
   Mail,
-  Sparkles,
-  Workflow,
   X,
 } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
+import InlineDetails from "./inline-details";
+import StudioAbout from "./studio-about";
+import StudioContactForm from "./studio-contact-form";
 import styles from "./studio.module.css";
-
-const aboutTechnologies = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Tailwind CSS",
-  "Vercel AI SDK",
-  "FastAPI",
-  "PostgreSQL",
-  "Redis",
-];
 
 function Technologies({ values }) {
   return (
@@ -42,66 +31,26 @@ function Technologies({ values }) {
   );
 }
 
-function AboutContent() {
-  const t = useTranslations("Studio");
-  const about = useTranslations("About");
-  const home = useTranslations("Home");
-  const highlights = about.raw("highlights");
-
-  return (
-    <div className={styles.blocks}>
-      <div className={styles.profile}>
-        <h3>Sinclair</h3>
-        <p>{home("role")}</p>
-      </div>
-      <div className={styles.bio}>
-        <p>
-          {about.rich("biography", {
-            name: (text) => <strong>{text}</strong>,
-            school: (text) => text,
-          })}
-        </p>
-        <p>{t("experience")}</p>
-      </div>
-      <dl className={styles.facts}>
-        {highlights.map(({ value, label }) => (
-          <div key={label} className={styles.fact}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className={styles.subsection}>
-        <h3>{t("technologies")}</h3>
-        <Technologies values={aboutTechnologies} />
-      </div>
-      <div className={styles.subsection}>
-        <h3>{t("currentFocus")}</h3>
-        <ul className={styles.focusList}>
-          <li>
-            <Sparkles aria-hidden="true" size={17} /> {t("focusAgents")}
-          </li>
-          <li>
-            <Workflow aria-hidden="true" size={17} /> {t("focusDelivery")}
-          </li>
-        </ul>
-      </div>
-      <Link href="/about" prefetch={false} className={styles.primaryAction}>
-        {t("fullAbout")} <ArrowRight size={16} aria-hidden="true" />
-      </Link>
-    </div>
-  );
-}
-
 function ProjectCard({ project }) {
   const t = useTranslations("Studio");
   const projectT = useTranslations("Project");
   const id = useId();
   const [expanded, setExpanded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
-  const primary = project.technologies.slice(0, 4);
-  const remaining = project.technologies.slice(4);
-  const hasDetails = project.features.length > 0 || remaining.length > 0;
+  const technologies = project.techStack || [];
+  const primary = technologies.slice(0, 4);
+  const remaining = technologies.slice(4);
+  const features = project.features?.length
+    ? project.features
+    : project.previewFeatures;
+  const hasDetails = Boolean(
+    project.desc ||
+    features?.length ||
+    remaining.length ||
+    project.challenges ||
+    project.outcomes ||
+    project.gallery?.length > 1,
+  );
 
   return (
     <article className={styles.project}>
@@ -123,7 +72,7 @@ function ProjectCard({ project }) {
       </div>
       <div className={styles.projectBody}>
         <h3>{project.title}</h3>
-        <p>{project.summary}</p>
+        <p>{project.summary || project.desc}</p>
         {project.role && (
           <div className={styles.projectRole}>
             <span>{projectT("role")}</span>
@@ -149,18 +98,54 @@ function ProjectCard({ project }) {
             id={id}
             className={styles.details}
             aria-hidden={!expanded}
+            inert={expanded ? undefined : ""}
             data-expanded={expanded}
           >
             <div>
               <div className={styles.detailsInner}>
-                {project.features.length > 0 && (
-                  <ul className={styles.projectFeatures}>
-                    {project.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
+                {project.desc && project.desc !== project.summary && (
+                  <section>
+                    <h4>{projectT("overview")}</h4>
+                    <p>{project.desc}</p>
+                  </section>
                 )}
-                {remaining.length > 0 && <Technologies values={remaining} />}
+                {features?.length > 0 && (
+                  <section>
+                    <h4>{projectT("features")}</h4>
+                    <ul className={styles.projectFeatures}>
+                      {features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {project.challenges && (
+                  <section>
+                    <h4>{projectT("challenges")}</h4>
+                    <p>{project.challenges}</p>
+                  </section>
+                )}
+                {project.outcomes && (
+                  <section>
+                    <h4>{projectT("outcomes")}</h4>
+                    <p>{project.outcomes}</p>
+                  </section>
+                )}
+                {remaining.length > 0 && (
+                  <section>
+                    <h4>{projectT("stack")}</h4>
+                    <Technologies values={remaining} />
+                  </section>
+                )}
+                {expanded && project.gallery?.length > 1 && (
+                  <section>
+                    <h4>{projectT("gallery")}</h4>
+                    <ProjectGallery
+                      project={project}
+                      sizes="(max-width: 959px) calc(100vw - 100px), 335px"
+                    />
+                  </section>
+                )}
               </div>
             </div>
           </div>
@@ -196,7 +181,6 @@ async function copyText(value, button) {
     field.readOnly = true;
     field.style.cssText =
       "position:fixed;left:0;top:0;opacity:0;pointer-events:none";
-    // A fallback field needs to stay inside the modal's focus boundary.
     (button.closest("[role=dialog],dialog") || document.body).appendChild(
       field,
     );
@@ -290,37 +274,18 @@ function ContactContent() {
         <a className={styles.primaryAction} href={"mailto:" + contactEmail}>
           <Mail size={17} aria-hidden="true" /> {t("writeEmail")}
         </a>
-        <Link
-          className={styles.secondaryAction}
-          href="/contact"
-          prefetch={false}
-        >
-          {t("contactForm")} <ArrowRight size={16} aria-hidden="true" />
-        </Link>
       </div>
+      <InlineDetails title={t("contactForm")}>
+        <StudioContactForm />
+      </InlineDetails>
     </div>
   );
-}
-
-function wrapSheetFocus(event) {
-  if (event.key !== "Tab") return;
-
-  const stops = Array.from(
-    event.currentTarget.querySelectorAll("a[href], button:not(:disabled)"),
-  );
-  const first = stops[0];
-  const last = stops[stops.length - 1];
-  const current = document.activeElement;
-  const edge = event.shiftKey ? first : last;
-  if (stops.includes(current) && current !== edge) return;
-
-  event.preventDefault();
-  (event.shiftKey ? last : first)?.focus();
 }
 
 export default function StudioPanel({
   section,
   projects,
+  experiences,
   mobile,
   reducedMotion,
   visible,
@@ -332,13 +297,8 @@ export default function StudioPanel({
   themeSwitch,
 }) {
   const t = useTranslations("Studio");
-  const dialog = useRef(null);
   const heading = useRef(null);
   const content = useRef(null);
-
-  useEffect(() => {
-    if (mobile && !dialog.current.open) dialog.current.showModal();
-  }, [mobile]);
 
   useEffect(() => {
     if (!visible) return;
@@ -347,12 +307,10 @@ export default function StudioPanel({
   }, [section, visible]);
 
   const offset = reducedMotion ? 0 : "100%";
-  const Panel = mobile ? motion.dialog : motion.aside;
   return (
-    <Panel
+    <motion.aside
       id="studio-panel"
-      ref={mobile ? dialog : undefined}
-      role={mobile ? undefined : "dialog"}
+      role="dialog"
       aria-labelledby="studio-panel-heading"
       className={
         styles.panel +
@@ -385,27 +343,6 @@ export default function StudioPanel({
       onAnimationComplete={(variant) => {
         if (variant === "hidden" && !visible) onClosed();
       }}
-      onKeyDown={mobile ? wrapSheetFocus : undefined}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-      onClick={
-        mobile
-          ? (event) => {
-              if (event.target !== event.currentTarget) return;
-              const { left, right, top, bottom } =
-                event.currentTarget.getBoundingClientRect();
-              if (
-                event.clientX < left ||
-                event.clientX > right ||
-                event.clientY < top ||
-                event.clientY > bottom
-              )
-                onClose();
-            }
-          : undefined
-      }
     >
       {mobile && (
         <button
@@ -427,12 +364,7 @@ export default function StudioPanel({
           </h2>
         </div>
         <div className={styles.panelTools}>
-          {mobile && (
-            <>
-              <LanguageSwitcher className={styles.language} />
-              {themeSwitch}
-            </>
-          )}
+          {mobile && themeSwitch}
           <button
             type="button"
             className={styles.iconButton}
@@ -444,7 +376,12 @@ export default function StudioPanel({
         </div>
       </header>
       <div ref={content} className={styles.panelContent} key={section}>
-        {section === "about" && <AboutContent />}
+        {section === "about" && (
+          <StudioAbout
+            experiences={experiences}
+            reducedMotion={reducedMotion}
+          />
+        )}
         {section === "projects" && <ProjectsContent projects={projects} />}
         {section === "contact" && <ContactContent />}
       </div>
@@ -464,6 +401,6 @@ export default function StudioPanel({
           {t(next)} <ArrowRight size={17} aria-hidden="true" />
         </button>
       </footer>
-    </Panel>
+    </motion.aside>
   );
 }
