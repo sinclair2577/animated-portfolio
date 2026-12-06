@@ -407,14 +407,9 @@ function createScene(
     callbacks.onHover(id);
   }
 
-  function allowed(id) {
-    return id === "lamp" || !state.focus || id === state.focus;
-  }
-
   function move(event) {
     if (event.pointerType === "touch") return;
-    const id = pick(event);
-    hover(allowed(id) ? id : null);
+    hover(pick(event));
   }
 
   function down(event) {
@@ -444,7 +439,7 @@ function createScene(
     )
       return;
 
-    if (id && allowed(id)) {
+    if (id) {
       if (id === "lamp") {
         lampPress = { start: performance.now() };
         requestDraw(true);
@@ -534,7 +529,7 @@ function createScene(
       state = next;
       if (densityChanged) resize();
       else if (focusChanged || motionChanged) aim(!drawn || next.reducedMotion);
-      if (focusChanged && !allowed(pointerObject)) hover(null);
+      if (focusChanged) hover(null);
       if (motionChanged) shadowDirty = true;
       requestDraw(true);
     },
